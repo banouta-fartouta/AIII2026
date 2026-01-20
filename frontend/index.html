@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Job Application AI Assistant</h1>
+            <p>Générez des lettres de motivation personnalisées avec l'IA</p>
+        </header>
+
+        <div class="status" id="status">
+            <span class="status-indicator" id="statusIndicator">●</span>
+            <span id="statusText">Vérification...</span>
+        </div>
+
+        <main>
+            <!-- SECTION 1: Upload CV -->
+            <section class="card">
+                <h2>📄 Étape 1: Uploadez votre CV</h2>
+                <div class="upload-zone" id="uploadZone">
+                    <input type="file" id="cvFile" accept=".pdf,.docx,.txt" hidden>
+                    <label for="cvFile" class="upload-label">
+                        <span class="upload-icon">📁</span>
+                        <span>Cliquez pour sélectionner votre CV</span>
+                        <span class="upload-hint">PDF, DOCX ou TXT (max 16MB)</span>
+                    </label>
+                </div>
+                <div id="cvPreview" class="preview hidden"></div>
+                <button id="uploadCvBtn" class="btn btn-primary hidden">Enregistrer le CV</button>
+            </section>
+
+            <!-- SECTION 2: Offre d'emploi -->
+            <section class="card">
+                <h2>💼 Étape 2: Collez l'offre d'emploi</h2>
+                <div class="form-group">
+                    <label for="companyName">Nom de l'entreprise</label>
+                    <input type="text" id="companyName" placeholder="Ex: Google, Microsoft...">
+                </div>
+                <div class="form-group">
+                    <label for="positionTitle">Intitulé du poste</label>
+                    <input type="text" id="positionTitle" placeholder="Ex: Développeur Full Stack">
+                </div>
+                <div class="form-group">
+                    <label for="jobDescription">Description du poste *</label>
+                    <textarea id="jobDescription" rows="8" placeholder="Collez ici la description complète de l'offre d'emploi..." required></textarea>
+                </div>
+                <button id="saveJobBtn" class="btn btn-primary">Enregistrer l'offre</button>
+            </section>
+
+            <!-- SECTION 3: Génération -->
+            <section class="card">
+                <h2>✨ Étape 3: Générez votre lettre</h2>
+                <div class="generation-info">
+                    <div class="info-item">
+                        <span class="label">CV sélectionné:</span>
+                        <span id="selectedCv" class="value">Aucun</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Offre enregistrée:</span>
+                        <span id="selectedJob" class="value">Non</span>
+                    </div>
+                </div>
+                <button id="generateBtn" class="btn btn-success" disabled>
+                    🚀 Générer la lettre de motivation
+                </button>
+                <div id="loadingSpinner" class="spinner hidden">
+                    <div class="spinner-icon">⏳</div>
+                    <p>Génération en cours... (peut prendre 30-60 secondes)</p>
+                </div>
+            </section>
+
+            <!-- SECTION 4: Résultat -->
+            <section class="card hidden" id="resultSection">
+                <h2>📝 Votre lettre de motivation</h2>
+                <div id="generatedLetter" class="letter-content"></div>
+                <div class="action-buttons">
+                    <button id="copyBtn" class="btn btn-secondary">📋 Copier</button>
+                    <button id="downloadBtn" class="btn btn-secondary">💾 Télécharger</button>
+                    <button id="newLetterBtn" class="btn btn-primary">🔄 Nouvelle lettre</button>
+                </div>
+            </section>
+
+            <!-- SECTION 5: Historique -->
+            <section class="card">
+                <h2>📚 Mes lettres générées</h2>
+                <div id="letterHistory" class="history-list">
+                    <p class="empty-state">Aucune lettre générée pour le moment</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Développé avec ❤️ | Powered by Ollama (Llama 3.2)</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
